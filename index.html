@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сплавы на байдарках — Откройте природу с нами 🛶</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sand: #F5E6C8;
+      --sand-light: #FAEDE1;
+      --orange: #E8731A;
+      --orange-hover: #D4620F;
+      --graphite: #2D2D2D;
+      --green-muted: #5B8C5A;
+      --blue-water: #4A90A4;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--graphite);
+      background: var(--sand-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background: url('./hero-bg.jpg') center center / cover no-repeat;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 3rem 2rem;
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      color: #fff;
+      margin-bottom: 1.2rem;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.85);
+      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+      margin-bottom: 2.5rem;
+      font-weight: 400;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 16px 48px;
+      background: var(--orange);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(232,115,26,0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(232,115,26,0.45);
+    }
+
+    /* ===== ROUTES SECTION ===== */
+    .routes-section {
+      background: var(--sand);
+      padding: 5rem 2rem;
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      text-align: center;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 1rem;
+      color: var(--graphite);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #7A7A7A;
+      font-size: 1.05rem;
+      margin-bottom: 4rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .route-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+      transition: all 0.3s ease;
+    }
+
+    .route-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+
+    .route-image {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Gradient placeholders */
+    .route-img-1 { background: url('./evening.jpg') center / cover; }
+    .route-img-2 { background: url('./yasnaya.jpg') center / cover; }
+    .route-img-3 { background: url('./arkhipelag.jpg') center / cover; }
+    .route-img-4 { background: url('./malokulachye.jpg') center / cover; }
+    .route-img-5 { background: url('./omka.jpg') center / cover; }
+    .route-img-6 { background: url('./chernoluchye.jpg') center / cover; }
+
+    .route-image-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .route-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .badge-newbie { background: var(--green-muted); }
+    .badge-medium { background: var(--orange); }
+    .badge-advanced { background: #C0392B; }
+
+    .route-body {
+      padding: 1.8rem;
+    }
+
+    .route-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--graphite);
+      margin-bottom: 0.3rem;
+    }
+
+    .route-difficulty {
+      font-size: 0.85rem;
+      color: #7A7A7A;
+      margin-bottom: 0.8rem;
+    }
+
+    .route-desc {
+      font-size: 0.95rem;
+      color: var(--graphite);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    .route-meta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .meta-item {
+      background: var(--sand-light);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: var(--graphite);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .route-price {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--orange);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #1E3A52;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    footer h2 {
+      font-family: 'Montserrat', sans-serif;
+      color: #fff;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    footer p {
+      margin-bottom: 1.5rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .routes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 3.5rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Откройте природу с нами</h1>
+      <p>Сплавы на байдарках по рекам Омска — спокойно, безопасно и красиво. Для всех, кто хочет увидеть родную природу с новой стороны.</p>
+      <a href="#routes" class="btn-primary">Выбрать маршрут</a>
+    </div>
+  </section>
+
+  <!-- ===== ROUTES ===== -->
+  <section class="routes-section" id="routes">
+    <h2 class="section-title">Наши маршруты</h2>
+    <p class="section-subtitle">Шесть уникальных путей — от лёгких прогулок до настоящих приключений</p>
+
+    <div class="routes-grid">
+
+      <!-- Вечерний -->
+      <div class="route-card">
+        <div class="route-image route-img-1"></div>
+        <div class="route-body">
+          <h3 class="route-name">Вечерний сплав</h3>
+          <p class="route-difficulty">Идеально для первого знакомства с рекой</p>
+          <p class="route-desc">Стартуем из укромной заводи у Порт-Артура, скользим под стальным мостом Транссиба. На острове — привал с травяным чаем и угощениями. Финиш у Метромоста, когда город зажигает огни.</p>
+          <div class="route-meta">
+            <span class="meta-item">📏 10 км</span>
+            <span class="meta-item">⏱ 4 часа</span>
+            <span class="meta-item">⭐ Для новичков</span>
+          </div>
+          <div class="route-price">от 2900 ₽ / чел</div>
+        </div>
+      </div>
+
+      <!-- Ясная Поляна -->
+      <div class="route-card">
+        <div class="route-image route-img-2"></div>
+        <div class="route-body">
+          <h3 class="route-name">Ясная Поляна</h3>
+          <p class="route-difficulty">Два мира за один день</p>
+          <p class="route-desc">Тихая затенённая протока, исполинский мост Транссиба, «Пиратский остров» и прячущиеся уголки Парка Победы. На острове — купание, ароматные купаты на углях.</p>
+          <div class="route-meta">
+            <span class="meta-item">📏 15 км</span>
+            <span class="meta-item">⏱ 6 часов</span>
+            <span class="meta-item">⭐ Средняя сложность</span>
+            <span class="meta-item">🚌 Трансфер (в одну сторону)</span>
+            <span class="meta-item">🍖 Обед включён</span>
+          </div>
+          <div class="route-price">от 3200 ₽ / чел</div>
+        </div>
+      </div>
+
+      <!-- Малокулачье -->
+      <div class="route-card">
+        <div class="route-image route-img-4"></div>
+        <div class="route-body">
+          <h3 class="route-name">Малокулачье</h3>
+          <p class="route-difficulty">Древний Иртыш, песчаные острова и бор</p>
+          <p class="route-desc">Старт с высокого песчаного яра. Берёзовые рощи, заливные луга. Реке 180 миллионов лет — она старше большинства гор на планете. Меандрирующий Иртыш делает изгиб за изгибом.</p>
+          <div class="route-meta">
+            <span class="meta-item">📏 12 км</span>
+            <span class="meta-item">⏱ 6 часов</span>
+            <span class="meta-item">⭐ Для новичков</span>
+            <span class="meta-item">🚌 Трансфер (в обе стороны)</span>
+            <span class="meta-item">🍖 Обед включён</span>
+          </div>
+          <div class="route-price">от 3800 ₽ / чел</div>
+        </div>
+      </div>
+
+      <!-- Архипелаг -->
+      <div class="route-card">
+        <div class="route-image route-img-3"></div>
+        <div class="route-body">
+          <h3 class="route-name">Архипелаг</h3>
+          <p class="route-difficulty">Царство островов и тайн</p>
+          <p class="route-desc">Старт из села Усть-Заостровка — царство островов. Лазурная гладь, цапли, потаённые озёра. Привал на берегу с обедом на открытом огне. Финиш — пляж с золотым песком.</p>
+          <div class="route-meta">
+            <span class="meta-item">📏 15 км</span>
+            <span class="meta-item">⏱ 6 часов</span>
+            <span class="meta-item">⭐ Средняя сложность</span>
+            <span class="meta-item">🚌 Трансфер (в обе стороны)</span>
+            <span class="meta-item">🍖 Обед включён</span>
+          </div>
+          <div class="route-price">от 3800 ₽ / чел</div>
+        </div>
+      </div>
+
+      <!-- Петляющая Омка -->
+      <div class="route-card">
+        <div class="route-image route-img-5"></div>
+        <div class="route-body">
+          <h3 class="route-name">Петляющая Омка</h3>
+          <p class="route-difficulty">Средняя сложность · Уникальная природа без следов цивилизации</p>
+          <p class="route-desc">Река Омка окружена первозданной природой — зелёная лужайка, ивы, холмистые берега. Никаких построек. Привал на поляне с ужином на гриле. Кедровая роща в лучах заката.</p>
+          <div class="route-meta">
+            <span class="meta-item">📏 17 км</span>
+            <span class="meta-item">⏱ 7 часов</span>
+            <span class="meta-item">⭐ Средняя сложность</span>
+            <span class="meta-item">🚌 Трансфер (в обе стороны)</span>
+            <span class="meta-item">🍖 Обед включён</span>
+          </div>
+          <div class="route-price">от 3800 ₽ / чел</div>
+        </div>
+      </div>
+
+      <!-- Чернолучье -->
+      <div class="route-card">
+        <div class="route-image route-img-6"></div>
+        <div class="route-body">
+          <h3 class="route-name">Чернолучье</h3>
+          <p class="route-difficulty">Маршрут для опытных · Место силы</p>
+          <p class="route-desc">Иртыш показывает своё дикое лицо — реликтовый сосновый бор, песчаные пляжи. Обед на углях под кронами сосен. А дальше — скрытая протока, доступная только тем, кто решился.</p>
+          <div class="route-meta">
+            <span class="meta-item">📏 17 км</span>
+            <span class="meta-item">⏱ 7 часов</span>
+            <span class="meta-item">⭐ Выше среднего</span>
+            <span class="meta-item">🚌 Трансфер (в обе стороны)</span>
+            <span class="meta-item">🍖 Обед включён</span>
+          </div>
+          <div class="route-price">от 3800 ₽ / чел</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <h2>Робинзоны</h2>
+    <p>Откройте для себя красивый и душевный отдых на воде рядом с домом.</p>
+    <a href="https://vk.me/robinsons55" target="_blank" class="btn-primary">Забронировать сплав</a>
+    <p style="margin-top: 2rem; font-size: 0.85rem;">© 2026 · Сплавы на байдарках по рекам Омска · Иртыш, Омь</p>
+  </footer>
+
+</body>
+</html>
